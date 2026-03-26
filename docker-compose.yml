@@ -1,0 +1,17 @@
+# ──────────────────────────────────────────────────────────
+# Docker Compose (OPTIONAL)
+# Run with: docker compose up --build
+# This builds and starts the backend inside a container.
+# ──────────────────────────────────────────────────────────
+
+version: '3.8'
+services:
+  bff:
+    build:
+      context: ./furchild_app_backend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
